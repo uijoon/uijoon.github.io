@@ -104,7 +104,12 @@
                 <em>European Conference on Computer Vision (ECCV)</em>, 2026.
                 <br>
                 <a href="assets/magnetgs-mesh.pdf" target="_blank" rel="noopener noreferrer">[PDF]</a>
-                <!-- TODO: Add the abstract, code, and project links here. -->
+                <details class="paper-abstract">
+                  <summary>[Abstract]</summary>
+                  <p>
+                    We present MagnetGS-Mesh, an integrated framework that directly recovers high-quality, object-wise surface meshes from 3D Gaussian Splatting (3DGS) while preserving photorealistic novel-view synthesis. Prior 3DGS-to-mesh methods generate meshes by considering all Gaussians without distinguishing objects from the background, which inevitably yields excessive and unnecessary vertices in irrelevant regions. To address this efficiency bottleneck, we adopt an object-wise reconstruction approach. However, decomposing 3DGS representations into individual objects introduces distinct geometric challenges: numerous outlier Gaussians appear far from true surfaces, and the remaining surface Gaussians often exhibit highly non-uniform density. Since robust mesh extraction fundamentally requires a uniform distribution of Gaussians to prevent surface holes and artifacts, these irregularities severely degrade geometric fidelity. To resolve these issues, we propose a geometry-aligned two-stage training procedure. In Stage 1, we employ Enhanced Occupancy Learning to produce crisp boundaries, ensuring accurate 3D segmentation. In Stage 2, to address the uneven distribution, we introduce the Adaptive Local Normal Consistency (ALNC) Loss. This mechanism acts as a "magnet," strategically relocating outlier Gaussians to sparse surface regions to ensure uniform coverage. By adaptively aligning these relocated Gaussians with local surface normals, ALNC effectively fills geometric gaps while maintaining structural coherence. Experimentally, MagnetGS-Mesh achieves competitive or superior mesh quality compared to state-of-the-art methods while simultaneously reducing model size by substantial margins. The code is available at https://github.com/MinsuPark0752/MagnetGS-Mesh.
+                  </p>
+                </details>
               </td>
             </tr>
 
@@ -128,7 +133,12 @@
                 <em>Journal of Broadcasting Engineering (JBE)</em>, Vol.31, No.6, Nov. 2026.
                 <br>
                 <a href="assets/sparse-view-3dgs-optimization.pdf" target="_blank" rel="noopener noreferrer">[PDF]</a>
-                <!-- TODO: Add the abstract, code, and project links here. -->
+                <details class="paper-abstract">
+                  <summary>[Abstract]</summary>
+                  <p>
+                    3D Gaussian Splatting (3DGS) has emerged as a key technology for immersive media services. However, it suffers from severe geometric collapse and visual artifacts in sparse-view environments. Existing diffusion model-based refinement techniques fail to distinguish between artifact regions and normal regions, which leads to hallucinations and 3D structural degradation. To address this limitation, this paper proposes a 3DGS optimization pipeline that combines view consistency-based confidence maps with a diffusion model. By quantifying the consistency between the rendered novel views and reference views, a confidence map is extracted and integrated into the reverse inference process of the diffusion model to selectively restore only the artifact regions. In addition, a progressive reconstruction strategy utilizing interpolated camera trajectories is introduced to control geometric instability. Experimental results demonstrate that the proposed method improves the average PSNR by 1.12 dB, increases SSIM by approximately 6.1%, and reduces LPIPS by approximately 9.2% compared to 3DGS, thereby quantitatively proving its performance in preserving original structures and removing artifacts.
+                  </p>
+                </details>
               </td>
             </tr>
 
@@ -146,7 +156,12 @@
                 <em>The Korean Institute of Broadcast and Media Engineers (KIBME) Fall Conference</em>, Nov. 2025.
                 <br>
                 <a href="assets/no-reference-3dgs-qa.pdf" target="_blank" rel="noopener noreferrer">[PDF]</a>
-                <!-- TODO: Add the abstract, code, and project links here. -->
+                <details class="paper-abstract">
+                  <summary>[Abstract]</summary>
+                  <p>
+                    This paper proposes a no-reference quality assessment framework that reliably evaluates arbitrary-view renderings by jointly considering cross-view consistency and geometric stability, even when reference images are unavailable or camera pose information is incomplete. Conventional full-reference metrics, such as PSNR, SSIM, and LPIPS, require accurately aligned reference views, limiting their applicability in practical production and inspection pipelines, and do not sufficiently reflect viewpoint misalignment or structural inconsistencies in quality scores. Our method improves sensitivity to scene structure by combining features from a pretrained spatial feature extractor with depth cues obtained from a monocular Depth Prediction Transformer (DPT). The evaluation is conducted on 360-degree and forward-facing datasets under both same-domain and cross-domain settings. Across diverse capture conditions, including indoor and outdoor scenes, lighting variations, and texture diversity, and multiple 3D Gaussian rendering models, the proposed method consistently improves SRCC and PLCC and remains robust to domain distribution shifts. These results demonstrate that the framework enables reliable, structure-aware quality estimation without reference images.
+                  </p>
+                </details>
               </td>
             </tr>
 
@@ -164,7 +179,12 @@
                 <em>The Korean Institute of Broadcast and Media Engineers (KIBME) Summer Conference</em>, Jun. 2025.
                 <br>
                 <a href="assets/volumetric-video-object-extraction.pdf" target="_blank" rel="noopener noreferrer">[PDF]</a>
-                <!-- TODO: Add the abstract, code, and project links here. -->
+                <details class="paper-abstract">
+                  <summary>[Abstract]</summary>
+                  <p>
+                    Existing 3D reconstruction techniques can generate high-quality scenes, but they have limitations in understanding semantic information about objects within a scene. In contrast, object segmentation has been actively studied in the 2D image and video domains, producing highly accurate masks. This paper proposes a novel approach that uses 2D object segmentation masks to effectively extract objects from volumetric video. The proposed method can replace the costly process of constructing 3D object segmentation labels and introduces a regularization-based loss function to compensate for the sensitivity of 2D masks to noise. It provides object-level semantic information while simultaneously reconstructing volumetric video.
+                  </p>
+                </details>
               </td>
             </tr>
           </tbody></table>
@@ -192,7 +212,12 @@
                 Master's Thesis, Sungkyunkwan University (SKKU), Nov. 2026.
                 <br>
                 <a href="assets/uijoon-jeong-masters-thesis.pdf" target="_blank" rel="noopener noreferrer">[PDF]</a>
-                <!-- TODO: Add the abstract or other links here. -->
+                <details class="paper-abstract">
+                  <summary>[Abstract]</summary>
+                  <p>
+                    3D Gaussian Splatting (3DGS) trained from sparse images produces defects such as floating artifacts and structural blurring in novel-view renderings. Generative model-based restoration can improve the appearance of these images, but without explicitly considering spatially varying rendering reliability, it may alter reliable content or reinforce incorrect structures. This thesis proposes a two-stage confidence-aware restoration framework that guides a video diffusion model using learned spatial confidence. In the first stage, a confidence estimator jointly processes a reference image and a degraded rendered image to predict a continuous confidence map. The estimator is trained using targets that combine normalized pixel-wise, structural, and perceptual differences between rendered and ground-truth images, while requiring no ground-truth novel view at inference. In the second stage, a pretrained video diffusion model is fine-tuned to restore view sequences aligned along camera trajectories. The confidence map is provided as a spatial condition and also controls gray mixing, which blends low-confidence rendered regions with neutral gray before latent-space encoding to reduce the influence of incorrect conditioning information. Viewpoint information is additionally provided through ray features derived from camera parameters. On unseen DL3DV test scenes, the proposed method improves PSNR over initial 3DGS renderings by 2.27, 1.54, and 0.43 dB for settings with 3, 6, and 9 reference views, respectively, and achieves the highest PSNR among the compared methods under the adopted evaluation protocol. The confidence estimator also yields lower AUSE for pixel-wise and structural errors than U-3DGS in all settings. These results demonstrate the effectiveness of confidence-guided novel-view restoration.
+                  </p>
+                </details>
               </td>
             </tr>
           </tbody></table>

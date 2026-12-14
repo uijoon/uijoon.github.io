@@ -159,6 +159,39 @@ span.highlight {
   border-radius: 4px;
 }
 
+.paper-abstract {
+  display: inline;
+}
+
+.paper-abstract summary {
+  display: inline;
+  margin-left: 8px;
+  color: #1772d0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.paper-abstract summary::-webkit-details-marker {
+  display: none;
+}
+
+.paper-abstract[open] {
+  display: block;
+  margin-top: 8px;
+}
+
+.paper-abstract[open] summary {
+  display: inline-block;
+  margin-left: 0;
+}
+
+.paper-abstract p {
+  margin: 8px 0 0;
+  color: #333;
+  line-height: 1.55;
+  text-align: justify;
+}
+
 .education-entry {
   margin-top: 14px;
   margin-bottom: 18px;
